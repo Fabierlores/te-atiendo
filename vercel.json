@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/infoproductores.html",
+      "destination": "https://te-atiendo-infoproductores.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/infoproductores/:path*",
+      "destination": "https://te-atiendo-infoproductores.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}
