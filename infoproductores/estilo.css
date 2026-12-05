@@ -955,3 +955,30 @@ details.painel > :not(summary) { margin: 0 26px 22px; }
 .parado, .parado *, .parado::before, .parado::after { animation-play-state: paused !important; }
 @media (max-width: 760px) { body::after { animation: none; } body::before { animation-duration: 60s; } }
 @media (max-width: 760px) { body::before { animation: none; } }
+
+/*  ── Aviso de cookies ────────────────────────────────────────────────────  */
+.cookies {
+  position: fixed; z-index: 70; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(440px, calc(100% - 32px));
+  display: grid; gap: 14px; padding: 20px 22px; border-radius: var(--raio);
+  background: radial-gradient(120% 140% at 0% 0%, rgb(255 107 44 / .16), transparent 60%), rgb(22 28 66 / .78);
+  border: 1px solid var(--linha); box-shadow: 0 24px 60px rgb(0 0 0 / .45);
+  backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  opacity: 0; transform: translateY(24px); filter: blur(6px);
+  transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s var(--ease);
+}
+.cookies.visivel { opacity: 1; transform: none; filter: none; }
+.cookies p { margin: 0; font-size: 14px; line-height: 1.55; }
+.cookies strong { color: var(--texto); font-weight: 600; }
+.cookies a { color: var(--texto); text-underline-offset: 3px; }
+.cookies-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cookies-botoes button {
+  font: 600 14px/1 var(--fonte-texto); padding: 13px 16px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--texto); border: 1px solid color-mix(in srgb, var(--texto) 40%, transparent);
+  transition: background .3s, border-color .3s;
+}
+.cookies-botoes button:hover { background: rgb(255 255 255 / .06); border-color: var(--texto); }
+.cookies-botoes button:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+/* el botón flotante de WhatsApp espera a que respondan el aviso */
+body.com-cookies .whats { transform: scale(0); }
+@media (prefers-reduced-motion: reduce) { .cookies { transition: opacity .2s; transform: none; filter: none; } }
