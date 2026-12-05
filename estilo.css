@@ -1254,3 +1254,10 @@ body::before {
     radial-gradient(40% 34% at 18% 22%, rgb(255 140 90 / .08), transparent 70%),
     radial-gradient(44% 38% at 82% 70%, rgb(120 135 230 / .10), transparent 70%);
 }
+
+/*  Canales del Setter IA  */
+.setter-redes { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 18px; }
+.setter-redes span { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 5px 12px 5px 5px; border-radius: 999px; background: rgb(255 255 255 / .05); border: 1px solid var(--linha); }
+.setter-redes .ci { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 7px; }
+.setter-redes .ci svg { width: 14px; height: 14px; fill: currentColor; }
+.ci-fb { background: #1877F2; }
