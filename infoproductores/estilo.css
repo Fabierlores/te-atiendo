@@ -982,3 +982,30 @@ details.painel > :not(summary) { margin: 0 26px 22px; }
 /* el botón flotante de WhatsApp espera a que respondan el aviso */
 body.com-cookies .whats { transform: scale(0); }
 @media (prefers-reduced-motion: reduce) { .cookies { transition: opacity .2s; transform: none; filter: none; } }
+
+/*  ── Página legal ────────────────────────────────────────────────────────  */
+.legal-voltar { position: relative; z-index: 2; text-decoration: none; font-size: 14px; display: inline-flex !important; white-space: nowrap; }
+.legal-topo { max-width: 900px; margin: 0 auto; padding: 150px var(--gutter) 34px; text-align: center; }
+.legal-topo h1 { font-size: clamp(40px, 6vw, 72px); }
+.legal-topo h1 em { font-style: normal; color: var(--acento); }
+.legal-nav {
+  position: sticky; top: 72px; z-index: 40; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  max-width: 900px; margin: 0 auto 30px; padding: 10px var(--gutter);
+}
+.legal-nav a {
+  font-size: 13px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+  background: rgb(22 28 66 / .6); border: 1px solid var(--linha); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: border-color .3s, color .3s;
+}
+.legal-nav a:hover, .legal-nav a:focus-visible { border-color: var(--acento); color: var(--acento); }
+.legal-corpo { max-width: 900px; margin: 0 auto; padding: 0 var(--gutter) 90px; display: grid; gap: 22px; }
+.legal-sec { scroll-margin-top: 140px; }
+.legal-sec h2 { font-size: clamp(26px, 3vw, 34px); }
+.legal-sec h3 { font-size: 18px; font-weight: 700; color: var(--acento); margin: 1.4em 0 .5em; }
+.legal-sec ul { margin: 0 0 1em; padding-left: 20px; color: var(--texto-suave); }
+.legal-sec li { margin-bottom: 6px; }
+.legal-sec b { color: var(--texto); }
+.legal-sec a, .legal-nota a { color: var(--acento); }
+.legal-nota { text-align: center; }
+.pagina-legal .topo { justify-content: space-between; }
+@media (max-width: 860px) { .legal-topo { padding-top: 120px; } .legal-nav { top: 64px; } }

@@ -2,22 +2,27 @@
   "redirects": [
     {
       "source": "/infoproductores.html",
-      "destination": "https://te-atiendo-infoproductores.vercel.app/",
+      "destination": "https://ventas.teatiendo.es/",
       "permanent": true
     },
     {
       "source": "/infoproductores",
-      "destination": "https://te-atiendo-infoproductores.vercel.app/",
+      "destination": "https://ventas.teatiendo.es/",
       "permanent": true
     },
     {
       "source": "/infoproductores/",
-      "destination": "https://te-atiendo-infoproductores.vercel.app/",
+      "destination": "https://ventas.teatiendo.es/",
       "permanent": true
     },
     {
       "source": "/infoproductores/:path+",
-      "destination": "https://te-atiendo-infoproductores.vercel.app/:path+",
+      "destination": "https://ventas.teatiendo.es/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/legal",
+      "destination": "https://ventas.teatiendo.es/legal",
       "permanent": true
     }
   ]

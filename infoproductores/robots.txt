@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://te-atiendo-infoproductores.vercel.app/sitemap.xml
+Sitemap: https://ventas.teatiendo.es/sitemap.xml
