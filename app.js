@@ -104,13 +104,16 @@
       if (salto) atual = alvo; // ?salto: sin suavizado (solo para capturas de prueba)
       desenhar(Math.round(atual));
       atualizarMomentos(atual / (total - 1));
-      requestAnimationFrame(quadro);
+      // Solo sigue animando mientras falte llegar al fotograma del scroll: en reposo no gasta procesador
+      if (atual !== alvo) requestAnimationFrame(quadro); else rodando = false;
     };
+    let rodando = false;
+    const acordar = () => { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } };
 
-    addEventListener("resize", ajustar);
+    addEventListener("resize", () => { ajustar(); if (!reduzir) acordar(); });
     ajustar();
     if (reduzir) atualizarMomentos(0);
-    else requestAnimationFrame(quadro);
+    else { addEventListener("scroll", acordar, { passive: true }); acordar(); }
   }
 
   /*  ── Parallax leve en las artes ────────────────────────────────────────────  */
@@ -365,4 +368,12 @@
     addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(mover); } }, { passive: true });
     mover();
   }
+})();
+
+/*  ── Pausa las animaciones decorativas que no están en pantalla ── */
+(() => {
+  const vivos = document.querySelectorAll(".app-movil, .respaldo, .estado, .app-ia");
+  if (!vivos.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("parado", !e.isIntersecting)), { rootMargin: "100px" });
+  vivos.forEach((v) => { v.classList.add("parado"); io.observe(v); });
 })();

@@ -782,3 +782,5 @@ details.painel > :not(summary) { margin: 0 26px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .barras--vivas i, .estado--caido, .respaldo-seta svg { animation: none; } }
 @media (max-width: 480px) { .meta-canais { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 6px; } .meta-canais strong { font-size: 11px; } .mc-ico b { right: -10px; font-size: 7.5px; padding: 3px 5px; } }
+
+.parado, .parado *, .parado::before, .parado::after { animation-play-state: paused !important; }
