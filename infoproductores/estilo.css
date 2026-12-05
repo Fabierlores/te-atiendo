@@ -1142,3 +1142,19 @@ body.com-cookies .whats { transform: scale(0); }
   .cine-dica span.dica-linha { height: 22px; }
   .cine .momento { bottom: calc(6vh + 52px); }
 }
+
+/*  Etiqueta de ahorro del selector en verde (ahorro verde), como las demás "Ahorras $…"  */
+.periodo button em {
+  background: rgb(45 212 191 / .14); color: #2DD4BF !important; -webkit-text-fill-color: #2DD4BF;
+  box-shadow: inset 0 0 0 1px rgb(45 212 191 / .35);
+}
+.periodo button.ativo em { background: #0F2A33; box-shadow: none; }
+/*  Enlaces al portafolio de webs cinematográficas  */
+.botao-portafolio span, .plano-portafolio span { display: inline-block; transition: transform .3s var(--ease); }
+.botao-portafolio:hover span, .plano-portafolio:hover span { transform: translate(2px, -2px); }
+.plano-portafolio {
+  display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 12px; padding: 11px 14px; border-radius: 14px;
+  font-size: 14px; font-weight: 600; text-decoration: none; color: var(--acento);
+  background: rgb(255 107 44 / .08); border: 1px dashed rgb(255 107 44 / .45); transition: background .3s;
+}
+.plano-portafolio:hover { background: rgb(255 107 44 / .15); }
