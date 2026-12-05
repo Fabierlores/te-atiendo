@@ -112,6 +112,9 @@
  */
 
 *, *::before, *::after { box-sizing: border-box; }
+/* El sitio ya es oscuro: evita que el "modo oscuro automático" del móvil (Chrome, Samsung, WebView de Telegram/Instagram) lo recolore y deje botones sin texto */
+:root { color-scheme: dark only; }
+button { -webkit-appearance: none; appearance: none; font-family: inherit; -webkit-text-fill-color: currentColor; forced-color-adjust: none; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   margin: 0;
@@ -1059,4 +1062,9 @@ body.com-cookies .whats { transform: scale(0); }
 @media (prefers-reduced-motion: reduce) {
   .whats-chat { transition: opacity .2s; transform: none; filter: none; }
   .whats.chegou, .whats-chat-digitando i, .whats-chat-topo b, .whats-chat-texto::after { animation: none; }
+}
+@media (max-width: 560px) { /* whats-chat compacta: no tapa el contenido en celular */
+  .whats-chat { max-width: min(230px, calc(100vw - 104px)); }
+  .whats-chat-corpo { padding: 10px 13px 11px; gap: 4px; }
+  .whats-chat-texto { font-size: 13.5px; }
 }
