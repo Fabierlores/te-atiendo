@@ -1245,3 +1245,12 @@ h1 em, h2 em, .titulo-abertura em {
 }
 .titulo-abertura em { color: #FFD9BC !important; -webkit-text-fill-color: #FFD9BC !important; }
 strong.premium { color: #FFC9A0; }
+
+/*  Fondo un poco más claro y luces ambientales más sobrias (aspecto menos "generado")  */
+:root { --fundo: #1A2046; --fundo-2: #222A5A; }
+body { background: linear-gradient(180deg, #1C2249 0%, #1A2046 45%, #1D2350 100%) fixed; }
+body::before {
+  background:
+    radial-gradient(40% 34% at 18% 22%, rgb(255 140 90 / .08), transparent 70%),
+    radial-gradient(44% 38% at 82% 70%, rgb(120 135 230 / .10), transparent 70%);
+}
