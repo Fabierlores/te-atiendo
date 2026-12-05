@@ -33,7 +33,9 @@
       for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
       let k = 0;
       const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
-      lote();
+      // Espera a que la página termine de cargar para no competir con el texto y los estilos
+      const iniciar = () => setTimeout(lote, 300);
+      if (document.readyState === "complete") iniciar(); else addEventListener("load", iniciar, { once: true });
     }
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;

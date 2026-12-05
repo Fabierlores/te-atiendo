@@ -12,14 +12,14 @@
 <link href="assets/icono.png" rel="icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link as="image" href="assets/frames/desktop/f_0001.webp" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/><noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet"/></noscript>
+<link as="image" fetchpriority="high" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)" rel="preload"/><link as="image" fetchpriority="high" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)" rel="preload"/>
 <link href="estilo.css" rel="stylesheet"/>
 </head>
 <body>
 <header class="topo">
 <a aria-label="te atiendo" class="marca" href="#inicio">
-<img alt="te atiendo" class="marca-logo" src="assets/logo.png"/>
+<img width="1600" height="431" alt="te atiendo" class="marca-logo" src="assets/logo.png"/>
 </a>
 <nav aria-label="Secciones" class="menu">
 <a href="#servicios">Servicios</a>
@@ -36,7 +36,7 @@
 <div class="cine-palco">
 <canvas aria-hidden="true" class="cine-canvas"></canvas>
 <div class="cine-vinheta"></div>
-<div class="momento momento--abertura" data-ate="0.16" data-de="0">
+<div class="momento momento--abertura ativo" data-ate="0.16" data-de="0">
 <span class="selo-premium">PARA INFOPRODUCTORES</span>
 <h1 class="titulo-abertura">Tú creas. <em>Nosotros vendemos.</em></h1>
 <p class="apoio">Tu sistema de ventas a medida. Web, chat y closers reales.</p>
@@ -61,7 +61,7 @@
 
 <!-- CIFRAS -->
 <section class="secao secao--auto" id="cifras">
-<img alt="" aria-hidden="true" class="fragmento fragmento--icono" loading="lazy" src="assets/fragmentos/icono.webp"/>
+<img width="390" height="350" alt="" aria-hidden="true" class="fragmento fragmento--icono" loading="lazy" src="assets/fragmentos/icono.webp"/>
 <div class="cartoes cartoes--4 cifras revelar">
 <div class="painel cartao cifra"><strong>5 años</strong><p>cerrando high ticket</p></div>
 <div class="painel cartao cifra"><strong>40%</strong><p>tasa de cierre máx.</p></div>
@@ -90,7 +90,7 @@
 
 <!-- CÓMO TRABAJAMOS -->
 <section class="secao secao--larga secao--auto" id="como">
-<img alt="" aria-hidden="true" class="fragmento fragmento--movil" loading="lazy" src="assets/fragmentos/movil.webp"/>
+<img width="680" height="960" alt="" aria-hidden="true" class="fragmento fragmento--movil" loading="lazy" src="assets/fragmentos/movil.webp"/>
 <div class="cabecalho-centro revelar">
 <span class="rotulo">CÓMO TRABAJAMOS</span>
 <h2>Tres <em>pasos.</em></h2>
@@ -104,7 +104,7 @@
 
 <!-- PÁGINAS WEB -->
 <section class="secao secao--auto" id="web">
-<img alt="" aria-hidden="true" class="fragmento fragmento--ondas" loading="lazy" src="assets/fragmentos/ondas-2.webp"/>
+<img width="1600" height="900" alt="" aria-hidden="true" class="fragmento fragmento--ondas" loading="lazy" src="assets/fragmentos/ondas-2.webp"/>
 <div class="cabecalho-centro revelar">
 <span class="rotulo">PÁGINAS WEB</span>
 <h2>Tu web, <em>hecha para vender.</em></h2>
@@ -116,7 +116,7 @@
 
 <!-- PLANES -->
 <section class="secao secao--auto" id="planes">
-<img alt="" aria-hidden="true" class="fragmento fragmento--ondas" loading="lazy" src="assets/fragmentos/ondas.webp"/>
+<img width="1600" height="900" alt="" aria-hidden="true" class="fragmento fragmento--ondas" loading="lazy" src="assets/fragmentos/ondas.webp"/>
 <div class="cabecalho-centro revelar">
 <span class="rotulo">PLANES · A TU MEDIDA</span>
 <h2>Elige cómo <em>vendemos por ti.</em></h2>
@@ -179,7 +179,7 @@
 
 <!-- CASOS -->
 <section class="secao secao--auto" id="casos">
-<img alt="" aria-hidden="true" class="fragmento fragmento--pago-solto" loading="lazy" src="assets/fragmentos/pago.webp"/>
+<img width="650" height="460" alt="" aria-hidden="true" class="fragmento fragmento--pago-solto" loading="lazy" src="assets/fragmentos/pago.webp"/>
 <div class="cabecalho-centro revelar">
 <span class="rotulo">CASOS REALES</span>
 <h2>Marcas que <em>confían en nosotros.</em></h2>
@@ -227,7 +227,7 @@
 
 <!-- CIERRE -->
 <section class="secao secao--contato" id="contato">
-<img alt="" aria-hidden="true" class="fragmento fragmento--icono-grande" loading="lazy" src="assets/fragmentos/icono.webp"/>
+<img width="390" height="350" alt="" aria-hidden="true" class="fragmento fragmento--icono-grande" loading="lazy" src="assets/fragmentos/icono.webp"/>
 <div class="painel painel--form painel--cta painel--premium revelar">
 <span class="rotulo">HABLEMOS</span>
 <h2>Hay ventas que se te están quedando en el camino.</h2>
@@ -243,7 +243,7 @@
 <footer class="rodape">
 <div class="painel rodape-painel">
 <div class="rodape-marca">
-<img alt="te atiendo" class="marca-logo" src="assets/logo.png"/>
+<img width="1600" height="431" alt="te atiendo" class="marca-logo" src="assets/logo.png"/>
 <span>Sistemas de ventas para infoproductores: web, chat y closers reales.</span>
 </div>
 <a href="index.html">Negocios</a>
