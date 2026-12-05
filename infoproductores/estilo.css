@@ -1262,3 +1262,13 @@ strong.premium {
 .form--premium .form-status.ok { color: #2DD4BF; }
 .form-alt { font-size: 14px; color: var(--texto-suave); }
 .form-alt a { color: var(--acento); }
+
+/*  Legibilidad: las palabras destacadas en color sólido y claro (sin degradado
+    transparente), con sombra para leerse sobre el vídeo.  */
+h1 em, h2 em, .titulo-abertura em {
+  background: none !important; animation: none !important;
+  color: #FFC9A0 !important; -webkit-text-fill-color: #FFC9A0 !important;
+  text-shadow: 0 2px 24px rgb(8 10 34 / .75), 0 0 2px rgb(8 10 34 / .5);
+}
+.titulo-abertura em { color: #FFD9BC !important; -webkit-text-fill-color: #FFD9BC !important; }
+strong.premium { color: #FFC9A0; }
