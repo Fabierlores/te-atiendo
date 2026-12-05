@@ -1068,3 +1068,21 @@ body.com-cookies .whats { transform: scale(0); }
   .whats-chat-corpo { padding: 10px 13px 11px; gap: 4px; }
   .whats-chat-texto { font-size: 13.5px; }
 }
+
+/*  ── Selector Trimestral / Mensual: versión robusta (periodo robusto) ─────
+    Cada botón pinta su propio fondo y su texto con color fijo, sin capas superpuestas:
+    algunos móviles no dibujaban el texto encima de la "pastilla" animada.  */
+.periodo > i { display: none; }
+.periodo button {
+  z-index: auto; isolation: auto; opacity: 1; visibility: visible;
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2;
+  color: #D4D6EE !important; -webkit-text-fill-color: #D4D6EE; text-shadow: none;
+  background-color: transparent; padding: 0 14px;
+  transition: background-color .35s ease, box-shadow .35s ease;
+}
+.periodo button.ativo {
+  background-color: #FF6B2C; color: #0A0D22 !important; -webkit-text-fill-color: #0A0D22;
+  box-shadow: 0 10px 30px rgb(255 107 44 / .35);
+}
+.periodo button:focus-visible { outline: 2px solid #FF6B2C; outline-offset: 3px; }
+.periodo button:not(.ativo):hover { background-color: rgb(255 255 255 / .06); }
