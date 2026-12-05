@@ -1,14 +1,14 @@
 
 /*  ── Tokens: ajuste por la identidad visual del cliente ─────────────────────  */
 :root {
-  --fundo: #0A0D22;          /*  azul marino del logo  */
-  --fundo-2: #12163A;
+  --fundo: #121735;          /*  azul marino del logo, un tono más luminoso  */
+  --fundo-2: #1A2050;
   --texto: #F2F2FC;
   --texto-suave: #A9ABC8;
   --acento: #FF6B2C;         /*  naranja del logo  */
   --acento-texto: #0A0D22;   /*  texto sobre el acento  */
-  --linha: rgb(242 242 252 / 0.12);
-  --painel: rgb(18 22 58 / 0.62);
+  --linha: rgb(242 242 252 / 0.14);
+  --painel: rgb(30 36 84 / 0.38);
   --mistura: lighten;        /*  tema oscuro: aclarar | tema claro: multiplicar  */
 
   --fonte-titulo: "Bricolage Grotesque", system-ui, sans-serif;
@@ -31,11 +31,23 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip
 body {
   margin: 0;
   background: var(--fundo);
+  background-image: linear-gradient(180deg, #121735 0%, #171d45 45%, #141a3d 100%);
   color: var(--texto);
   font: 400 clamp(16px, 1.05vw, 18px)/1.65 var(--fonte-texto);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
+/* Luz ambiental cinematográfica: halos lentos detrás de todo el contenido */
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 18% 22%, rgb(255 107 44 / .16), transparent 70%),
+    radial-gradient(42% 36% at 82% 70%, rgb(88 110 255 / .18), transparent 70%),
+    radial-gradient(30% 26% at 60% 12%, rgb(255 170 110 / .08), transparent 70%);
+  animation: ambiente 28s ease-in-out infinite alternate;
+}
+@keyframes ambiente { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 /* Grano de película: elimina el aspecto "suave de IA" */
 body::after {
   content: ""; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .07;
@@ -59,7 +71,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   padding: 18px var(--gutter);
   transition: background .4s var(--ease), backdrop-filter .4s;
 }
-.topo.rolou { background: rgb(10 13 34 / .6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.topo.rolou { background: rgb(18 23 53 / .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .marca { text-decoration: none; display: flex; align-items: center; }
 .marca-logo { height: 34px; width: auto; }
 .marca-texto { font-family: var(--fonte-titulo); font-size: 22px; letter-spacing: .02em; }
@@ -67,7 +79,76 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .menu a { text-decoration: none; opacity: .8; transition: opacity .3s; }
 .menu a:hover { opacity: 1; }
 .menu-cta { border: 1px solid var(--linha); padding: 9px 16px; border-radius: 999px; opacity: 1 !important; }
-@media (max-width: 760px) { .menu a:not(.menu-cta) { display: none; } }
+.topo-cta, .menu-botao { display: none; }
+
+/*  Menú móvil: panel a pantalla completa, cinematográfico  */
+@media (max-width: 860px) {
+  .topo { gap: 10px; padding: 14px var(--gutter); }
+  .marca { margin-right: auto; position: relative; z-index: 2; }
+  .marca-logo { height: 30px; }
+  .topo-cta { display: inline-flex; position: relative; z-index: 2; font-size: 13px; letter-spacing: .02em; text-decoration: none; padding: 8px 14px; background: rgb(10 13 34 / .35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+  .menu-botao {
+    display: grid; place-content: center; gap: 6px; position: relative; z-index: 2;
+    width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
+    background: rgb(10 13 34 / .35); border: 1px solid var(--linha); color: var(--texto);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .menu-botao span { display: block; width: 18px; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform .5s var(--ease), width .5s var(--ease); }
+  .menu-botao span:last-child { width: 12px; justify-self: end; }
+  .menu-botao:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+  .topo.aberto .menu-botao span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .topo.aberto .menu-botao span:last-child { width: 18px; transform: translateY(-3.75px) rotate(-45deg); }
+
+  .menu {
+    position: fixed; inset: 0; z-index: 1;
+    flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px;
+    padding: 96px calc(var(--gutter) + 8px) 48px;
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgb(255 107 44 / .22), transparent 60%),
+      radial-gradient(80% 60% at 0% 100%, rgb(70 90 220 / .22), transparent 60%),
+      rgb(12 16 42 / .86);
+    backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2);
+    clip-path: circle(0 at calc(100% - var(--gutter) - 22px) 36px);
+    visibility: hidden;
+    transition: clip-path .8s var(--ease), visibility 0s .8s;
+  }
+  .topo.aberto .menu { clip-path: circle(150% at calc(100% - var(--gutter) - 22px) 36px); visibility: visible; transition: clip-path .8s var(--ease), visibility 0s; }
+  .menu a {
+    font-family: var(--fonte-titulo); font-size: clamp(30px, 9vw, 44px); line-height: 1.25; letter-spacing: -.01em;
+    opacity: 0; transform: translateY(18px); filter: blur(6px);
+    transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s var(--ease);
+  }
+  .menu a:not(.menu-cta) { padding: 6px 0; width: 100%; border-bottom: 1px solid var(--linha); }
+  .topo.aberto .menu a { opacity: .92; transform: none; filter: none; }
+  .topo.aberto .menu a:nth-child(1) { transition-delay: .18s; }
+  .topo.aberto .menu a:nth-child(2) { transition-delay: .24s; }
+  .topo.aberto .menu a:nth-child(3) { transition-delay: .30s; }
+  .topo.aberto .menu a:nth-child(4) { transition-delay: .36s; }
+  .topo.aberto .menu a:nth-child(5) { transition-delay: .42s; }
+  .topo.aberto .menu a:nth-child(6) { transition-delay: .48s; }
+  .menu .menu-cta {
+    margin-top: 28px; font-family: var(--fonte-texto); font-size: 17px; font-weight: 600;
+    background: var(--acento); color: var(--acento-texto); border-color: transparent; padding: 14px 26px;
+  }
+  .topo.aberto .menu .menu-cta { opacity: 1; }
+  .menu a:focus { outline: none; }
+  .menu a:focus-visible { outline: none; color: var(--acento); opacity: 1; }
+  .menu .menu-cta:focus-visible { color: var(--acento-texto); box-shadow: 0 0 0 3px var(--fundo), 0 0 0 5px var(--acento); }
+  body.menu-aberto { overflow: hidden; }
+  /* el desenfoque va en un pseudo-elemento: backdrop-filter en .topo encerraría al panel fixed */
+  .topo.rolou { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .topo::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+    background: rgb(18 23 53 / .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: opacity .4s var(--ease);
+  }
+  .topo.rolou::before { opacity: 1; }
+  .topo.aberto::before { opacity: 0; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .menu, .menu a, .menu-botao span { transition: none !important; }
+}
+@media (max-width: 380px) { .topo-cta { font-size: 12px; padding: 7px 11px; } .marca-logo { height: 26px; } }
 
 /*  ── Apertura cinematográfica ────────────────────────────────────────────  */
 .cine { position: relative; height: var(--altura, 400vh); }
@@ -119,7 +200,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   backdrop-filter: blur(18px) saturate(1.1);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
 }
-.painel--vidro { background: rgb(10 13 34 / .5); }
+.painel--vidro { background: rgb(24 30 72 / .32); }
 .painel > :last-child { margin-bottom: 0; }
 .rotulo { display: block; font-size: 12px; letter-spacing: .3em; color: var(--acento); margin-bottom: 18px; }
 
@@ -221,7 +302,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 /*  ── te atiendo: capturas del producto, chips, pasos y CTA ─────────────────  */
 .secao::before { /* halo naranja muy suave detrás de cada sección */
   content: ""; position: absolute; z-index: -1; inset: 20% 10%; pointer-events: none;
-  background: radial-gradient(closest-side, rgb(255 107 44 / .10), transparent);
+  background: radial-gradient(closest-side, rgb(255 107 44 / .14), transparent);
 }
 .secao-grade--producto { max-width: 1400px; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .secao-grade--invertida { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
@@ -784,3 +865,4 @@ details.painel > :not(summary) { margin: 0 26px 22px; }
 @media (max-width: 480px) { .meta-canais { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 6px; } .meta-canais strong { font-size: 11px; } .mc-ico b { right: -10px; font-size: 7.5px; padding: 3px 5px; } }
 
 .parado, .parado *, .parado::before, .parado::after { animation-play-state: paused !important; }
+@media (max-width: 760px) { body::after { animation: none; } body::before { animation-duration: 60s; } }

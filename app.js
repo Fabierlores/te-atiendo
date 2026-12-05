@@ -133,6 +133,28 @@
 
   /*  ── Topo, revelar y año ────────────────────────────────────────────────  */
   const topo = document.querySelector(".topo");
+
+  /*  ── Menú móvil ─────────────────────────────────────────────────────────  */
+  const botao = topo && topo.querySelector(".menu-botao");
+  const menu = topo && topo.querySelector(".menu");
+  if (botao && menu) {
+    const telaMenu = matchMedia("(max-width: 860px)");
+    const sincronizar = () => { menu.inert = telaMenu.matches && !topo.classList.contains("aberto"); };
+    const abrirMenu = (abrir, devolverFoco) => {
+      topo.classList.toggle("aberto", abrir);
+      document.body.classList.toggle("menu-aberto", abrir);
+      botao.setAttribute("aria-expanded", String(abrir));
+      botao.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+      sincronizar();
+      if (abrir) menu.querySelector("a").focus({ preventScroll: true });
+      else if (devolverFoco) botao.focus({ preventScroll: true });
+    };
+    botao.addEventListener("click", () => abrirMenu(!topo.classList.contains("aberto"), true));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) abrirMenu(false, false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && topo.classList.contains("aberto")) abrirMenu(false, true); });
+    (telaMenu.addEventListener ? telaMenu.addEventListener("change", () => { if (!telaMenu.matches) abrirMenu(false, false); sincronizar(); }) : null);
+    sincronizar();
+  }
   const whats = document.querySelector(".whats");
   let formNaTela = false; // el botón flotante se retrae para no cubrir el "Enviar"
   const aoRolar = () => {
@@ -372,7 +394,7 @@
 
 /*  ── Pausa las animaciones decorativas que no están en pantalla ── */
 (() => {
-  const vivos = document.querySelectorAll(".app-movil, .respaldo, .estado, .app-ia");
+  const vivos = document.querySelectorAll(".app-movil, .respaldo, .estado, .app-ia, .plano--destaque, .carrossel-trilha, .cine-dica");
   if (!vivos.length || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("parado", !e.isIntersecting)), { rootMargin: "100px" });
   vivos.forEach((v) => { v.classList.add("parado"); io.observe(v); });
