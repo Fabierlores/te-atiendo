@@ -409,3 +409,64 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("parado", !e.isIntersecting)), { rootMargin: "100px" });
   vivos.forEach((v) => { v.classList.add("parado"); io.observe(v); });
 })();
+
+/*  ── WhatsApp flotante: burbuja "escribiendo…" con mensajes que se teclean ──  */
+(() => {
+  const whats = document.querySelector(".whats");
+  if (!whats) return;
+  const S = window.SITE || {};
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const msgs = (S.whatsapp && S.whatsapp.saudacoes) || ["¡Hola! 👋 ¿En qué te ayudamos?", "Escríbenos y te respondemos al momento."];
+  let fechado = false;
+  try { fechado = sessionStorage.getItem("ta-chat-fechado") === "1"; } catch (e) {}
+
+  const chat = document.createElement("div");
+  chat.className = "whats-chat";
+  chat.innerHTML =
+    '<button type="button" class="whats-chat-x" aria-label="Cerrar mensaje">×</button>' +
+    '<a class="whats-chat-corpo" rel="noopener" target="_blank">' +
+    '<span class="whats-chat-topo"><b></b>te atiendo · <em>en línea</em></span>' +
+    '<span class="whats-chat-digitando" aria-hidden="true"><i></i><i></i><i></i></span>' +
+    '<span class="whats-chat-texto" aria-live="polite"></span></a>';
+  document.body.appendChild(chat);
+  const corpo = chat.querySelector(".whats-chat-corpo");
+  const texto = chat.querySelector(".whats-chat-texto");
+  const estado = chat.querySelector(".whats-chat-topo em");
+  const selo = document.createElement("span");
+  selo.className = "whats-selo"; selo.setAttribute("aria-hidden", "true"); selo.textContent = "1";
+  whats.appendChild(selo);
+
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const podeMostrar = () => !fechado && whats.classList.contains("visivel") && !document.body.classList.contains("com-cookies");
+  const aguardarVisivel = async () => { while (!podeMostrar()) await espera(500); };
+
+  chat.querySelector(".whats-chat-x").addEventListener("click", () => {
+    fechado = true; chat.classList.remove("aberto");
+    try { sessionStorage.setItem("ta-chat-fechado", "1"); } catch (e) {}
+  });
+  corpo.addEventListener("click", () => { corpo.href = whats.href; });
+
+  const ciclo = async () => {
+    await espera(1500);
+    for (let i = 0; ; i = (i + 1) % msgs.length) {
+      await aguardarVisivel();
+      corpo.href = whats.href;
+      texto.textContent = ""; chat.classList.add("aberto", "digitando"); estado.textContent = "escribiendo…";
+      await espera(reduzir ? 300 : 1700);
+      if (fechado) return;
+      chat.classList.remove("digitando"); estado.textContent = "en línea";
+      const m = msgs[i];
+      if (reduzir) texto.textContent = m;
+      else for (const ch of Array.from(m)) { texto.textContent += ch; await espera(28 + Math.random() * 40); }
+      whats.classList.add("chegou"); selo.classList.add("ativo");
+      setTimeout(() => whats.classList.remove("chegou"), 900);
+      await espera(7000);
+      chat.classList.remove("aberto");
+      if (fechado) return;
+      await espera(14000);
+    }
+  };
+  ciclo();
+  // si el botón se oculta (formulario o aviso de cookies), la burbuja también
+  setInterval(() => { if (!podeMostrar()) chat.classList.remove("aberto"); }, 400);
+})();

@@ -4,6 +4,7 @@ window.SITE = {
   whatsapp: {
     numero: "12539211951", // solo dígitos, con prefijo de país
     mensagem: "Hola, soy infoproductor y quiero información sobre te atiendo.",
+    saudacoes: ["¡Hola! 👋 ¿Vendemos juntos tu curso o programa?", "Setters, closers reales y tu web cinematográfica.", "Escríbenos y te respondemos al momento."], // mensajes de la burbuja del botón flotante
   },
 
   // Sin formulario: los contactos llegan por WhatsApp.

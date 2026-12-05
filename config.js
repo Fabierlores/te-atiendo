@@ -4,6 +4,7 @@ window.SITE = {
   whatsapp: {
     numero: "447828748802", // solo dígitos, con prefijo de país
     mensagem: "Hola, quiero información sobre te atiendo para mi negocio.",
+    saudacoes: ["¡Hola! 👋 ¿Quieres ver cómo la IA atiende a tus clientes?", "Te lo dejamos funcionando en 7 días.", "Escríbenos y te respondemos al momento."], // mensajes de la burbuja del botón flotante
   },
 
   // Sin formulario: los contactos llegan por WhatsApp.
