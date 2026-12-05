@@ -7,8 +7,8 @@ window.SITE = {
     saudacoes: ["¡Hola! 👋 ¿Quieres ver cómo la IA atiende a tus clientes?", "Te lo dejamos funcionando en 7 días.", "Escríbenos y te respondemos al momento."], // mensajes de la burbuja del botón flotante
   },
 
-  // Sin formulario: los contactos llegan por WhatsApp.
-  // Para activar un formulario más adelante, añade aquí: contato: { email: "tu@correo.com" }
+  // Formulario de contacto: las solicitudes llegan a este correo (vía FormSubmit).
+  contato: { email: "faustolores@gmail.com", assunto: "Nueva solicitud desde la web · te atiendo · Negocios" },
 
   frames: {
     total: 180, // valor impreso por fatiar_frames.sh

@@ -205,7 +205,7 @@
         c.closest(".campo").classList.toggle("erro", !ok);
         if (!ok) valido = false;
       });
-      if (!valido) return avisar("Verifique los campos destacados.", "falha");
+      if (!valido) return avisar("Revisa los campos marcados en rojo.", "falha");
 
       const dados = Object.fromEntries(new FormData(form));
       delete dados._honey;
@@ -230,10 +230,10 @@
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status);
         form.reset();
-        avisar("Recibimos su contacto. Pronto hablaremos con usted.", "ok");
+        avisar("¡Listo! Recibimos tu solicitud. Te escribimos hoy.", "ok");
       } catch (e) {
         console.warn("Fallo en el envío del formulario:", e);
-        avisar("No fue posible enviar ahora. Contáctanos por WhatsApp.", "falha");
+        avisar("No se pudo enviar ahora. Escríbenos por WhatsApp y te atendemos al momento.", "falha");
       } finally {
         botao.disabled = false;
       }
