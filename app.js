@@ -31,8 +31,18 @@
     if (!reduzir) {
       const fila = [];
       for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
-      let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
+      let k = 0, liberado = false;
+      const primeiraPassada = Math.ceil(total / 8); // 1 de cada 8 fotogramas: la película completa, en baja densidad
+      const lote = () => {
+        for (let n = 0; n < 6 && k < fila.length && (liberado || k < primeiraPassada); n++) carregar(fila[k++]);
+        if (k < fila.length && (liberado || k < primeiraPassada)) setTimeout(lote, 40);
+      };
+      // El resto de fotogramas solo cuando la persona empieza a moverse por la página
+      const liberar = () => {
+        if (liberado) return; liberado = true; lote();
+        ["scroll", "pointerdown", "touchstart", "keydown", "wheel"].forEach((ev) => removeEventListener(ev, liberar));
+      };
+      ["scroll", "pointerdown", "touchstart", "keydown", "wheel"].forEach((ev) => addEventListener(ev, liberar, { passive: true }));
       // Espera a que la página termine de cargar para no competir con el texto y los estilos
       const iniciar = () => setTimeout(lote, 300);
       if (document.readyState === "complete") iniciar(); else addEventListener("load", iniciar, { once: true });
