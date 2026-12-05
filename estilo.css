@@ -661,6 +661,9 @@ details.painel > :not(summary) { margin: 0 26px 22px; }
 .faq .cabecalho-centro { margin: 0 auto 12px; }
 .faq details.painel > p { color: var(--texto-suave); }
 .painel--premium { border-color: color-mix(in srgb, var(--acento) 45%, transparent); box-shadow: 0 0 120px rgb(255 107 44 / .16); }
+.rodape-legal { flex-basis: 100%; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--texto-suave); line-height: 1.9; }
+.rodape-legal a { text-decoration: none; transition: color .3s; }
+.rodape-legal a:hover, .rodape-legal a:focus-visible { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
 .rodape-marca { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .secao-grade--producto .painel h2 { font-size: clamp(30px, 3vw, 46px); }
 
