@@ -1086,3 +1086,59 @@ body.com-cookies .whats { transform: scale(0); }
 }
 .periodo button:focus-visible { outline: 2px solid #FF6B2C; outline-offset: 3px; }
 .periodo button:not(.ativo):hover { background-color: rgb(255 255 255 / .06); }
+
+/*  ── Indicador "scroll" (dica cinematográfica) ────────────────────────────  */
+.cine-dica { gap: 10px; opacity: .92; bottom: 26px; letter-spacing: 0; }
+.cine-dica .dica-halo {
+  position: absolute; z-index: -1; left: 50%; top: 4px; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 107 44 / .28), transparent);
+  filter: blur(6px); animation: dica-halo 3.2s ease-in-out infinite;
+}
+@keyframes dica-halo { 0%, 100% { transform: scale(.75); opacity: .5; } 50% { transform: scale(1.1); opacity: 1; } }
+.cine-dica .dica-rato {
+  position: relative; display: block; width: 24px; height: 38px; border-radius: 14px;
+  border: 1.5px solid rgb(242 242 252 / .75); background: rgb(255 255 255 / .04);
+  box-shadow: 0 0 18px rgb(255 107 44 / .25), inset 0 0 10px rgb(255 255 255 / .05);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.cine-dica .dica-rato b {
+  position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 4px;
+  background: var(--acento); box-shadow: 0 0 10px var(--acento), 0 0 20px rgb(255 107 44 / .6);
+  animation: dica-roda 2s cubic-bezier(.6, 0, .3, 1) infinite;
+}
+@keyframes dica-roda { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { transform: translateY(14px); opacity: 0; } }
+.cine-dica span.dica-linha {
+  position: relative; width: 1px; height: 34px; overflow: hidden; animation: none;
+  background: linear-gradient(rgb(242 242 252 / .35), transparent);
+}
+.cine-dica span.dica-linha::after {
+  content: ""; position: absolute; left: -1px; top: -40%; width: 3px; height: 40%; border-radius: 3px;
+  background: linear-gradient(transparent, var(--acento), #fff); box-shadow: 0 0 8px var(--acento);
+  animation: dica-luz 2s cubic-bezier(.6, 0, .3, 1) infinite;
+}
+@keyframes dica-luz { 0% { top: -40%; } 100% { top: 110%; } }
+.cine-dica .dica-texto {
+  font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .42em; padding-left: .42em; text-transform: uppercase;
+  color: rgb(242 242 252 / .55);
+  background: linear-gradient(100deg, rgb(242 242 252 / .45) 30%, #fff 45%, #FFB28A 50%, rgb(242 242 252 / .45) 65%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: dica-brilho 3.2s linear infinite, dica-respira 3.2s ease-in-out infinite;
+}
+@keyframes dica-brilho { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@keyframes dica-respira { 0%, 100% { letter-spacing: .42em; } 50% { letter-spacing: .5em; } }
+.cine-dica .dica-setas { display: grid; justify-items: center; gap: 0; margin-top: -4px; }
+.cine-dica .dica-setas b {
+  width: 9px; height: 9px; border-right: 1.5px solid var(--acento); border-bottom: 1.5px solid var(--acento);
+  transform: rotate(45deg); opacity: 0; animation: dica-seta 1.6s ease-in-out infinite;
+}
+.cine-dica .dica-setas b:nth-child(2) { animation-delay: .2s; margin-top: -3px; }
+@keyframes dica-seta { 0% { opacity: 0; transform: translateY(-4px) rotate(45deg); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(5px) rotate(45deg); } }
+.cine-dica:hover .dica-rato { border-color: var(--acento); }
+@media (max-width: 760px) {
+  /* en el celular no hay ratón: luz, texto y flechas; y el bloque del inicio sube para no chocar */
+  .cine-dica { bottom: 10px; gap: 7px; }
+  .cine-dica .dica-rato { display: none; }
+  .cine-dica .dica-halo { top: -20px; }
+  .cine-dica span.dica-linha { height: 22px; }
+  .cine .momento { bottom: calc(6vh + 52px); }
+}
