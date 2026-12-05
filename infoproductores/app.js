@@ -215,8 +215,8 @@
         url = "https://api.web3forms.com/submit";
         corpo = { access_key: S.contato.web3formsChave, subject: assunto, from_name: S.nome, ...dados };
       } else {
-        url = "/api/contacto"; // el servidor de la web lo reenvía al correo
-        corpo = { _subject: assunto, ...dados };
+        url = `https://formsubmit.co/ajax/${encodeURIComponent(S.contato.email)}`;
+        corpo = { _subject: assunto, _template: "table", _captcha: "false", ...dados };
       }
 
       botao.disabled = true;
