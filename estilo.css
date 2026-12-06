@@ -1261,3 +1261,10 @@ body::before {
 .setter-redes .ci { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 7px; }
 .setter-redes .ci svg { width: 14px; height: 14px; fill: currentColor; }
 .ci-fb { background: #1877F2; }
+
+.rodape-social { display: flex; gap: 12px; flex-wrap: wrap; }
+.rodape-social .rs { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border: 1px solid var(--linha); border-radius: 999px; text-decoration: none; color: var(--texto-suave); transition: color .3s, border-color .3s; }
+.rodape-social .rs svg { width: 30px; height: 30px; padding: 7px; border-radius: 50%; fill: #fff; flex: none; }
+.rodape-social .rs-ig svg { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+.rodape-social .rs-fb svg { background: linear-gradient(160deg, #1A77FF, #0457E0); }
+.rodape-social .rs:hover, .rodape-social .rs:focus-visible { color: var(--texto); border-color: var(--texto-suave); }
