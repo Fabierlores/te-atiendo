@@ -1289,5 +1289,13 @@ body::before {
 .setter-redes .ci svg { width: 14px; height: 14px; fill: currentColor; }
 .ci-fb { background: #1877F2; }
 
-/* Fondos con cuadros del segundo video (IA) */
-.fragmento--ia { opacity: .22; filter: saturate(.9); }
+/* Fondos con cuadros del segundo video (IA): atmósfera, no contenido.
+   Tamaño fijo (no se estira con la sección), desenfocados y tenues para que
+   el texto incrustado del cuadro no compita con los títulos. */
+.fragmento--ia {
+  inset: auto; left: 50%; top: 50%; width: min(1280px, 120vw); height: auto; aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%); object-fit: cover; opacity: .11; filter: blur(9px) saturate(.85);
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+}
+@media (max-width: 760px) { .fragmento--ia { width: 190vw; opacity: .09; } }
