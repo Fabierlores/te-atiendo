@@ -1288,3 +1288,6 @@ body::before {
 .setter-redes .ci { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 7px; }
 .setter-redes .ci svg { width: 14px; height: 14px; fill: currentColor; }
 .ci-fb { background: #1877F2; }
+
+/* Fondos con cuadros del segundo video (IA) */
+.fragmento--ia { opacity: .22; filter: saturate(.9); }
