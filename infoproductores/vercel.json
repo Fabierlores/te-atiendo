@@ -1,3 +1,21 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/portafolio",
+      "destination": "https://webs-cinematograficas.vercel.app/"
+    },
+    {
+      "source": "/portafolio/",
+      "destination": "https://webs-cinematograficas.vercel.app/"
+    },
+    {
+      "source": "/portafolio/:demo/",
+      "destination": "https://webs-cinematograficas.vercel.app/:demo/"
+    },
+    {
+      "source": "/portafolio/:path*",
+      "destination": "https://webs-cinematograficas.vercel.app/:path*"
+    }
+  ]
 }
