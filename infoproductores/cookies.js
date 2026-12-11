@@ -25,7 +25,7 @@
     aviso.setAttribute("aria-label", "Aviso de cookies");
     aviso.innerHTML =
       '<p><strong>Usamos cookies</strong> para medir las visitas y mejorar nuestros anuncios. ' +
-      'Solo las activamos si aceptas. <a href="' + LEGAL + '" target="_blank" rel="noopener">Más información</a></p>' +
+      'Solo las activamos si aceptas. <a href="' + LEGAL + '" target="_blank" rel="noopener">Más sobre las cookies</a></p>' +
       '<div class="cookies-botoes">' +
       '<button type="button" data-cookies="no">Rechazar</button>' +
       '<button type="button" data-cookies="si">Aceptar</button>' +

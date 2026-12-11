@@ -430,6 +430,7 @@
     '<span class="whats-chat-texto" aria-live="polite"></span></a>';
   document.body.appendChild(chat);
   const corpo = chat.querySelector(".whats-chat-corpo");
+  corpo.href = whats.href;
   const texto = chat.querySelector(".whats-chat-texto");
   const estado = chat.querySelector(".whats-chat-topo em");
   const selo = document.createElement("span");
